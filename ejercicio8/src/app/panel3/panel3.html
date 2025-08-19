@@ -1,0 +1,29 @@
+<div>
+   @if (productos.length>0){
+    <div class="contenedor">
+        
+        <div class="contenedor-productos">
+        @for(product of productos; track product.id; let i=$index){
+            <div class="card-productos">
+                <div class="card-p-imagen relative">
+                    <img [src]="product.imagen" alt="" />
+                    <div class="absolute flex text-sm justify-center bg-white rounded-3xl top-2 right-2 px-2 py-1">
+                        <svg class="w-6 h-6 text-yellow-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 30 30">
+  <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+</svg>
+                        4.5/5</div>
+                </div>
+                <div class="card-p-info">
+                    <h5>{{product.nombre}} <span class="justify-end">{{product.cantidad}} item</span></h5> 
+                    <p>${{product.precio}} <span class="line-through">(${{product.precio2}})</span></p>
+                                            
+                </div>
+            </div>
+        }@empty{
+            <div>No se encontraron productos</div>
+        }
+    </div> </div>
+}@else{
+    <div>No se encontraron productos</div>
+}
+</div>
